@@ -135,6 +135,9 @@ After starting the bot and connecting via Telegram, use the following commands:
 | `bun run test`         | Unit tests (Jest, runInBand)          |
 | `bun run test:cov`     | Unit tests with coverage report       |
 | `bun run test:e2e`     | E2E tests                             |
+| `bun prisma:generate`  | Generate Prisma Client                |
+| `bun prisma:migrate`   | Run Prisma migrations (dev)           |
+| `bun prisma:seed`      | Run database seed script              |
 
 ---
 
@@ -172,51 +175,3 @@ Be sure to read [`AGENTS.md`](./AGENTS.md) before making changes. It describes:
 ## License
 
 UNLICENSED — the project is closed source.
-
-- | ---------------------------------------- |
-  | `bun run start:dev` | Запуск в watch-режиме (hot reload) |
-  | `bun run build` | Сборка production-бандла |
-  | `bun start` | Запуск скомпилированного бандла |
-  | `bun run lint` | Проверка ESLint (0 warnings — hard fail) |
-  | `bun run format` | Проверка форматирования Prettier |
-  | `bun run format:write` | Применить форматирование Prettier |
-  | `bun run test` | Unit-тесты (Jest, runInBand) |
-  | `bun run test:cov` | Unit-тесты с отчётом покрытия |
-  | `bun run test:e2e` | E2E-тесты |
-
----
-
-## Архитектура
-
-Подробная документация по архитектуре — в [`docs/architecture/`](./docs/architecture/README.md).
-
-Краткая навигация:
-
-- [Обзор и принципы](./docs/architecture/README.md)
-- [Пользовательский сценарий](./docs/architecture/product-flow.md)
-- [Технологический стек](./docs/architecture/tech-stack.md)
-- [Модули и границы](./docs/architecture/modules.md)
-- [Модель данных](./docs/architecture/data-model.md)
-- [Диалоги и состояние](./docs/architecture/dialog-and-session.md)
-- [Расписание и напоминания](./docs/architecture/reminders-and-scheduling.md)
-- [Качество и git workflow](./docs/architecture/quality-standards.md)
-- [Стратегия тестирования](./docs/architecture/testing.md)
-- [План поставки (Roadmap)](./docs/architecture/roadmap.md)
-
----
-
-## Правила разработки
-
-Обязательно читай [`AGENTS.md`](./AGENTS.md) перед внесением изменений. Там описаны:
-
-- стиль кода и правила ESLint / Prettier;
-- формат коммитов (Conventional Commits с префиксом ветки);
-- требования к тестам и JSDoc;
-- Definition of Done;
-- что запрещено.
-
----
-
-## Лицензия
-
-UNLICENSED — проект является закрытым.
