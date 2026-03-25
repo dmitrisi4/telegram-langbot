@@ -1,76 +1,76 @@
-# Модули и границы
+# Modules and Boundaries
 
-## Принцип
+## Principle
 
-Telegram handlers не содержат бизнес-логику. Они только:
+Telegram handlers do not contain business logic. They only:
 
-- принимают update;
-- извлекают пользователя и сессию;
-- вызывают application service;
-- рендерят ответ.
+- receive an update;
+- extract the user and session;
+- call an application service;
+- render the response.
 
-## Основные модули
+## Main Modules
 
 ### `TelegramModule`
 
-- команды `/start`, `/menu`, `/settings`, `/test`, `/schedule`;
-- обработка callback-кнопок;
-- маппинг Telegram update -> application command.
+- commands `/start`, `/menu`, `/settings`, `/test`, `/schedule`;
+- callback button processing;
+- mapping Telegram update -> application command.
 
 ### `UserModule`
 
-- профиль пользователя;
-- язык интерфейса;
-- таймзона;
-- статус onboarding;
-- флаги активности.
+- user profile;
+- interface language;
+- timezone;
+- onboarding status;
+- activity flags.
 
 ### `LanguageModule`
 
-- справочник поддерживаемых языков;
-- языки пользователя;
-- статусы языка: активен, на паузе.
+- glossary of supported languages;
+- user languages;
+- language statuses: active, on pause.
 
 ### `PlacementTestModule`
 
-- сценарий входного теста;
-- вопросы и варианты;
-- попытки прохождения;
-- вычисление уровня;
-- очередь тестов по нескольким языкам.
+- placement test scenario;
+- questions and options;
+- test attempts;
+- level calculation;
+- test queue for multiple languages.
 
 ### `SessionModule`
 
-- хранение текущего состояния диалога;
-- восстановление шага onboarding или settings flow;
-- TTL для сессий.
+- storage of the current dialog state;
+- restoration of the onboarding or settings flow step;
+- TTL for sessions.
 
 ### `ScheduleModule`
 
-- настройка дней недели и времени;
-- хранение таймзоны;
-- пересчет актуального расписания.
+- configuration of days of the week and times;
+- timezone storage;
+- recalculation of the current schedule.
 
 ### `ReminderModule`
 
-- постановка jobs в очередь;
-- отправка напоминаний;
-- retry и deduplication;
-- логирование исходов.
+- putting jobs into the queue;
+- sending reminders;
+- retry and deduplication;
+- outcome logging.
 
 ### `I18nModule`
 
-- перевод интерфейса;
+- interface translation;
 - fallback language;
-- локализация дат и дней недели.
+- localization of dates and days of the week.
 
 ### `AdminModule`
 
-- диагностика;
-- статистика;
-- ручное включение и отключение справочников.
+- diagnostics;
+- statistics;
+- manual enabling and disabling of glossaries.
 
-## Целевой layout
+## Target Layout
 
 ```text
 src/
@@ -91,9 +91,9 @@ src/
     user/
 ```
 
-## Архитектурные запреты
+## Architectural Prohibitions
 
-- Нельзя обращаться к Telegram API напрямую из domain services.
-- Нельзя хранить состояние диалога только в памяти процесса.
-- Нельзя смешивать настройку интерфейса и данные о языках обучения.
-- Нельзя привязывать напоминания к in-memory cron scheduler.
+- Do not access the Telegram API directly from domain services.
+- Do not store dialog state only in process memory.
+- Do not mix interface configuration and learning language data.
+- Do not tie reminders to an in-memory cron scheduler.

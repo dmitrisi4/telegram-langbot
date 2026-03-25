@@ -1,45 +1,45 @@
 # Infrastructure
 
-## Назначення
+## Purpose
 
-Інфраструктурний шар містить адаптери до зовнішніх систем: PostgreSQL (через Prisma), черг (BullMQ/Redis).
-Цей шар ізолює domain-сервіси від деталей реалізації зовнішніх залежностей.
+The infrastructure layer contains adapters for external systems: PostgreSQL (via Prisma), and queues (BullMQ/Redis).
+This layer isolates domain services from the implementation details of external dependencies.
 
-## Відповідальність
+## Responsibility
 
-- Управління підключенням до БД (`PrismaService`).
-- Надання глобального доступу до Prisma Client (`PrismaModule`).
-- Визначення констант черг BullMQ (`QUEUES`).
+- Database connection management (`PrismaService`).
+- Providing global access to Prisma Client (`PrismaModule`).
+- Defining BullMQ queue constants (`QUEUES`).
 
-**Не входить:**
+**Not Included:**
 
-- Бізнес-логіка будь-якого домену.
-- Telegram API або будь-яка UI-логіка.
+- Business logic for any domain.
+- Telegram API or any UI logic.
 
-## Публічне API
+## Public API
 
-| Exported        | Опис                                                            |
-| --------------- | --------------------------------------------------------------- |
-| `PrismaModule`  | Глобальний модуль — імпортувати лише в `AppModule`              |
-| `PrismaService` | Доступний у всіх модулях без явного імпорту завдяки `@Global()` |
-| `QUEUES`        | Константи імен черг BullMQ                                      |
-| `QueueName`     | Union type для імен черг                                        |
+| Exported        | Description                                                          |
+| --------------- | -------------------------------------------------------------------- |
+| `PrismaModule`  | Global module — import only in `AppModule`                           |
+| `PrismaService` | Accessible in all modules without explicit import due to `@Global()` |
+| `QUEUES`        | BullMQ queue name constants                                          |
+| `QueueName`     | Union type for queue names                                           |
 
-## Залежності
+## Dependencies
 
-- `@prisma/client` — Prisma ORM клієнт
-- `@nestjs/bullmq` — NestJS обгортка для BullMQ
+- `@prisma/client` — Prisma ORM client
+- `@nestjs/bullmq` — NestJS wrapper for BullMQ
 
-## Схема даних
+## Data Schema
 
-Схема Prisma: [`prisma/schema.prisma`](../../../prisma/schema.prisma)
+Prisma Schema: [`prisma/schema.prisma`](../../../prisma/schema.prisma)
 
-## Структура
+## Structure
 
 ```
 src/infrastructure/
   prisma/
-    prisma.module.ts     — @Global() NestJS модуль
+    prisma.module.ts     — @Global() NestJS module
     prisma.service.ts    — PrismaService (extends PrismaClient)
     prisma.service.spec.ts
   queues/

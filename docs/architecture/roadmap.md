@@ -1,45 +1,45 @@
-# План поставки
+# Roadmap
 
-## Этап 1. Инженерный каркас
+## Phase 1. Engineering Framework
 
 - NestJS skeleton
-- базовая конфигурация
-- линтинг и форматирование
+- basic configuration
+- linting and formatting
 - git hooks
-- unit и e2e тесты
+- unit and e2e tests
 
-## Этап 2. Onboarding
+## Phase 2. Onboarding
 
 - `/start`
-- язык интерфейса
-- выбор языков обучения
-- сохранение профиля
+- interface language
+- learning language selection
+- profile saving
 
-## Этап 3. Placement test
+## Phase 3. Placement Test
 
-- справочник тестов
-- вопросы и варианты ответов
-- попытки прохождения
-- очередь тестов по нескольким языкам
+- test glossary
+- questions and answer options
+- test attempts
+- test queue for multiple languages
 
-## Этап 4. Расписание
+## Phase 4. Schedule
 
-- таймзона
-- дни недели
-- время
-- генерация jobs
-- отправка напоминаний
+- timezone
+- days of the week
+- time
+- job generation
+- sending reminders
 
-## Этап 5. Settings
+## Phase 5. Settings
 
-- перенастройка языков
-- перенастройка тестов
-- перенастройка расписания
-- пауза и возобновление
+- language reconfiguration
+- test reconfiguration
+- schedule reconfiguration
+- pause and resume
 
-## Этап 6. Операционное качество
+## Phase 6. Operational Quality
 
-- метрики
+- metrics
 - structured logs
 - rate limits
-- admin сценарии
+- admin scenarios

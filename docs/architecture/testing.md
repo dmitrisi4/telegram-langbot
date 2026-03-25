@@ -1,44 +1,44 @@
-# Стратегия тестирования
+# Testing Strategy
 
-## Уровни тестов
+## Test Levels
 
 ### Unit tests
 
-Покрывают:
+Cover:
 
-- сервисы доменной логики;
-- мапперы;
-- вычисление уровня по тестам;
-- расчет слотов расписания;
-- orchestration очереди тестов.
+- domain logic services;
+- mappers;
+- level calculation based on tests;
+- schedule slot calculation;
+- test queue orchestration.
 
 ### Integration tests
 
-Покрывают:
+Cover:
 
-- репозитории;
-- интеграцию с Prisma;
-- интеграцию с Redis/BullMQ;
-- Telegram adapters и маппинг callback payload.
+- repositories;
+- integration with Prisma;
+- integration with Redis/BullMQ;
+- Telegram adapters and callback payload mapping.
 
 ### E2E tests
 
-Покрывают:
+Cover:
 
-- startup приложения;
+- application startup;
 - health endpoint;
-- критические onboarding flows;
-- команды `/start`, `/settings`, `/test`.
+- critical onboarding flows;
+- `/start`, `/settings`, `/test` commands.
 
-## Обязательные правила
+## Mandatory Rules
 
-- новый use case без теста не считается завершенным;
-- багфикс должен сопровождаться тестом на регрессию;
-- flaky тесты не допускаются;
-- внешние интеграции мокируются или поднимаются в изолированном окружении.
+- a new use case without a test is not considered complete;
+- a bugfix must be accompanied by a regression test;
+- flaky tests are not allowed;
+- external integrations are mocked or raised in an isolated environment.
 
-## Минимум для старта
+## Minimum for Start
 
-- unit test на health/controller слой;
-- e2e test на запуск приложения и ответ `/api/health`;
-- далее тесты добавляются вместе с модулями.
+- unit test for the health/controller layer;
+- e2e test for application startup and `/api/health` response;
+- tests are added further along with the modules.

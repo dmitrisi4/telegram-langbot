@@ -1,28 +1,28 @@
 # Placement Test Module
 
-## Назначение
+## Purpose
 
-Модуль для проведення вхідного тестування та визначення рівня володіння мовою.
+Module for conducting placement testing and determining language proficiency level.
 
-## Відповідальність
+## Responsibility
 
-- Збереження питань тестів.
-- Розрахунок результатів та визначення рівня (A1-C2).
-- Керування чергою тестування.
+- Saving test questions.
+- Calculating results and determining level (A1-C2).
+- Managing the testing queue.
 
-## Публічне API
+## Public API
 
 `PlacementTestService`:
 
-- `getActiveTest(languageId)`: отримання активного тесту.
-- `completeAttempt(attemptId)`: розрахунок балів та рівня.
+- `getActiveTest(languageId)`: retrieves the active test.
+- `completeAttempt(attemptId)`: calculates score and level.
   `TestQueueService`:
-- `addToQueue(userId, languageId)`: черга на проходження.
+- `addToQueue(userId, languageId)`: queue for testing.
 
-## Залежності
+## Dependencies
 
-- `PrismaModule`: доступ до тестів та відповідей.
+- `PrismaModule`: access to tests and answers.
 
-## Схема даних
+## Data Schema
 
-- Моделі `PlacementTest`, `PlacementTestQuestion`, `PlacementTestAttempt`.
+- `PlacementTest`, `PlacementTestQuestion`, `PlacementTestAttempt` models.

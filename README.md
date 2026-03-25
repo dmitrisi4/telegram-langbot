@@ -1,140 +1,188 @@
 # LangBot
 
-> Telegram-бот для обучения языкам, построенный на NestJS.
+> A Telegram bot for language learning, built with NestJS.
 
 ---
 
-## Что это
+## What is it
 
-LangBot — это Telegram-бот, который помогает пользователям учить иностранные языки. При первом запуске бот:
+LangBot is a Telegram bot that helps users learn foreign languages. Upon first launch, the bot:
 
-1. Спрашивает язык интерфейса.
-2. Предлагает выбрать один или несколько языков для изучения.
-3. Проводит входной тест для определения уровня.
-4. Настраивает расписание и присылает напоминания о занятиях.
+1. Asks for the interface language.
+2. Prompts to select one or more languages for study.
+3. Conducts a placement test to determine the level.
+4. Sets up a schedule and sends reminders for lessons.
 
-Настройки можно изменить в любой момент через меню.
+Settings can be changed at any time through the menu.
 
 ---
 
-## Технологический стек
+## Tech Stack
 
-| Слой            | Технология                              |
+| Layer           | Technology                              |
 | --------------- | --------------------------------------- |
 | Runtime         | Node.js 20 LTS                          |
 | Package manager | Bun >= 1.0                              |
 | Framework       | NestJS (modular monolith)               |
 | Telegram        | Telegraf + nestjs-telegraf              |
-| База данных     | PostgreSQL + Prisma ORM                 |
-| Очереди / кэш   | Redis + BullMQ                          |
+| Database        | PostgreSQL + Prisma ORM                 |
+| Queues / Cache  | Redis + BullMQ                          |
 | i18n            | nestjs-i18n                             |
-| Валидация       | class-validator + class-transformer     |
-| Тестирование    | Jest + Supertest                        |
-| Линтинг         | ESLint + Prettier + Husky + lint-staged |
-| Язык            | TypeScript 5                            |
+| Validation      | class-validator + class-transformer     |
+| Testing         | Jest + Supertest                        |
+| Linting         | ESLint + Prettier + Husky + lint-staged |
+| Language        | TypeScript 5                            |
 
 ---
 
-## Структура проекта
+## Project Structure
 
 ```
 src/
 ├── modules/
 │   ├── health/           # Health check endpoint
-│   ├── i18n/             # Интернационализация (nestjs-i18n)
-│   ├── language/         # Управление языками обучения
-│   ├── placement-test/   # Входной тест уровня
-│   ├── reminder/         # Напоминания
-│   ├── schedule/         # Расписание занятий
-│   ├── session/          # Состояние диалога (Redis)
-│   ├── settings/         # Пользовательские настройки
+│   ├── i18n/             # Internationalization (nestjs-i18n)
+│   ├── language/         # Learning languages management
+│   ├── placement-test/   # Level placement test
+│   ├── reminder/         # Reminders
+│   ├── schedule/         # Lesson schedule
+│   ├── session/          # Dialog state (Redis)
+│   ├── settings/         # User settings
 │   ├── telegram/         # Telegram update handlers
-│   └── user/             # Пользователь и онбординг
+│   └── user/             # User and onboarding
 ├── app.module.ts
 └── main.ts
 docs/
-└── architecture/         # Подробная архитектурная документация
-TASKS/                    # Задачи по доменам
+└── architecture/         # Detailed architectural documentation
+TASKS/                    # Tasks by domain
 ```
 
 ---
 
-## Переменные окружения
+## Environment Variables
 
-Скопируй `.env.example` в `.env` и заполни значения:
+Copy `.env.example` to `.env` and fill in the values:
 
 ```bash
 cp .env.example .env
 ```
 
-| Переменная           | Описание                             | Пример                                                  |
-| -------------------- | ------------------------------------ | ------------------------------------------------------- |
-| `PORT`               | HTTP-порт сервиса                    | `3000`                                                  |
-| `NODE_ENV`           | Окружение                            | `development`                                           |
-| `TELEGRAM_BOT_TOKEN` | Токен бота из @BotFather             | `123456:ABC-DEF...`                                     |
-| `DATABASE_URL`       | Строка подключения к PostgreSQL      | `postgresql://postgres:postgres@localhost:5432/langbot` |
-| `REDIS_URL`          | Строка подключения к Redis           | `redis://localhost:6379`                                |
-| `DEFAULT_TIMEZONE`   | Таймзона по умолчанию для расписания | `Atlantic/Canary`                                       |
+| Variable             | Description                       | Example                                                 |
+| -------------------- | --------------------------------- | ------------------------------------------------------- |
+| `PORT`               | Service HTTP port                 | `3000`                                                  |
+| `NODE_ENV`           | Environment                       | `development`                                           |
+| `TELEGRAM_BOT_TOKEN` | Bot token from @BotFather         | `123456:ABC-DEF...`                                     |
+| `DATABASE_URL`       | PostgreSQL connection string      | `postgresql://postgres:postgres@localhost:5432/langbot` |
+| `REDIS_URL`          | Redis connection string           | `redis://localhost:6379`                                |
+| `DEFAULT_TIMEZONE`   | Default timezone for the schedule | `Atlantic/Canary`                                       |
 
 ---
 
-## Локальный запуск
+## Local Setup
 
-### Требования
+### Requirements
 
-- Node.js `>= 20` (совместимость с Bun Runtime)
-- Bun `>= 1.0` — см. [bun.sh](https://bun.sh)
+- Node.js `>= 20` (Bun Runtime compatibility)
+- Bun `>= 1.0` — see [bun.sh](https://bun.sh)
 - PostgreSQL
 - Redis
 
-### Установка и запуск
+### Installation and Launch
 
 ```bash
-# Установить зависимости
+# Install dependencies
 bun install
 
-# Применить миграции Prisma
+# Apply Prisma migrations
 bunx prisma migrate dev
 
-# Запустить в режиме разработки (watch)
+# Start in development mode (watch)
 bun run start:dev
 ```
 
 ---
 
-## Использование (Команды бота)
+## Usage (Bot Commands)
 
-После запуска бота и подключения через Telegram, используй следующие команды:
+After starting the bot and connecting via Telegram, use the following commands:
 
-| Команда     | Описание                                                                                                                     |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `/start`    | Запуск персонального онбординга: выбор языка интерфейса, языков обучения, настройка расписания и прохождение входных тестов. |
-| `/menu`     | Возврат в главное меню (доступно после завершения онбординга).                                                               |
-| `/settings` | Открытие меню настроек: изменение языков, перенастройка расписания, сброс тестов и управление уведомлениями.                 |
-| `/schedule` | Просмотр текущего расписания и таймзоны.                                                                                     |
+| Command     | Description                                                                                                          |
+| ----------- | -------------------------------------------------------------------------------------------------------------------- |
+| `/start`    | Start personal onboarding: select interface language, learning languages, set up schedule, and take placement tests. |
+| `/menu`     | Return to the main menu (available after onboarding completion).                                                     |
+| `/settings` | Open settings menu: change languages, reconfigure schedule, reset tests, and manage notifications.                   |
+| `/schedule` | View current schedule and timezone.                                                                                  |
 
-### Основные сценарии:
+### Core Scenarios:
 
-1. **Онбординг**: При первом входе бот проведет тебя через серию шагов для настройки профиля.
-2. **Тестирование**: Если выбрано несколько языков, бот поставит их в очередь на прохождение теста.
-3. **Напоминания**: Бот автоматически рассчитывает следующее время занятия согласно твоему расписанию и присылает уведомление.
-4. **Настройки**: Любой параметр (от таймзоны до языков) можно перенастроить без полной перерегистрации через `/settings`.
+1. **Onboarding**: On the first entry, the bot will guide you through a series of steps to set up your profile.
+2. **Testing**: If multiple languages are selected, the bot will queue them for placement tests.
+3. **Reminders**: The bot automatically calculates the next lesson time according to your schedule and sends a notification.
+4. **Settings**: Any parameter (from timezone to languages) can be reconfigured without full re-registration via `/settings`.
 
 ---
 
-## Скрипты
+## Scripts
 
-| Команда                | Описание                                 |
-| ---------------------- | ---------------------------------------- |
-| `bun run start:dev`    | Запуск в watch-режиме (hot reload)       |
-| `bun run build`        | Сборка production-бандла                 |
-| `bun start`            | Запуск скомпилированного бандла          |
-| `bun run lint`         | Проверка ESLint (0 warnings — hard fail) |
-| `bun run format`       | Проверка форматирования Prettier         |
-| `bun run format:write` | Применить форматирование Prettier        |
-| `bun run test`         | Unit-тесты (Jest, runInBand)             |
-| `bun run test:cov`     | Unit-тесты с отчётом покрытия            |
-| `bun run test:e2e`     | E2E-тесты                                |
+| Command                | Description                           |
+| ---------------------- | ------------------------------------- |
+| `bun run start:dev`    | Launch in watch mode (hot reload)     |
+| `bun run build`        | Build production bundle               |
+| `bun start`            | Start compiled bundle                 |
+| `bun run lint`         | ESLint check (0 warnings — hard fail) |
+| `bun run format`       | Prettier formatting check             |
+| `bun run format:write` | Apply Prettier formatting             |
+| `bun run test`         | Unit tests (Jest, runInBand)          |
+| `bun run test:cov`     | Unit tests with coverage report       |
+| `bun run test:e2e`     | E2E tests                             |
+
+---
+
+## Architecture
+
+Detailed architectural documentation — in [`docs/architecture/`](./docs/architecture/README.md).
+
+Quick navigation:
+
+- [Overview and Principles](./docs/architecture/README.md)
+- [User Scenario](./docs/architecture/product-flow.md)
+- [Tech Stack](./docs/architecture/tech-stack.md)
+- [Modules and Boundaries](./docs/architecture/modules.md)
+- [Data Model](./docs/architecture/data-model.md)
+- [Dialogs and State](./docs/architecture/dialog-and-session.md)
+- [Schedule and Reminders](./docs/architecture/reminders-and-scheduling.md)
+- [Quality and Git Workflow](./docs/architecture/quality-standards.md)
+- [Testing Strategy](./docs/architecture/testing.md)
+- [Roadmap](./docs/architecture/roadmap.md)
+
+---
+
+## Development Rules
+
+Be sure to read [`AGENTS.md`](./AGENTS.md) before making changes. It describes:
+
+- code style and ESLint / Prettier rules;
+- commit format (Conventional Commits with branch prefix);
+- requirements for tests and JSDoc;
+- Definition of Done;
+- what is prohibited.
+
+---
+
+## License
+
+UNLICENSED — the project is closed source.
+
+- | ---------------------------------------- |
+  | `bun run start:dev` | Запуск в watch-режиме (hot reload) |
+  | `bun run build` | Сборка production-бандла |
+  | `bun start` | Запуск скомпилированного бандла |
+  | `bun run lint` | Проверка ESLint (0 warnings — hard fail) |
+  | `bun run format` | Проверка форматирования Prettier |
+  | `bun run format:write` | Применить форматирование Prettier |
+  | `bun run test` | Unit-тесты (Jest, runInBand) |
+  | `bun run test:cov` | Unit-тесты с отчётом покрытия |
+  | `bun run test:e2e` | E2E-тесты |
 
 ---
 

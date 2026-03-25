@@ -1,27 +1,27 @@
 # Reminder Module
 
-## Назначение
+## Purpose
 
-Модуль для надсилання нагадувань про навчання.
+Module for sending study reminders.
 
-## Відповідальність
+## Responsibility
 
-- Планування чергових нагадувань через BullMQ.
-- Обробка черги нагадувань (Worker).
-- Логування статусів відправки.
+- Scheduling regular reminders via BullMQ.
+- Processing the reminder queue (Worker).
+- Logging sending statuses.
 
-## Публічне API
+## Public API
 
 `ReminderService`:
 
-- `scheduleNext(userId)`: планування наступного нагадування.
-- `cancelAll(userId)`: скасування всіх черг для користувача.
+- `scheduleNext(userId)`: schedules the next reminder.
+- `cancelAll(userId)`: cancels all queues for the user.
 
-## Залежності
+## Dependencies
 
-- `BullModule`: інтеграція з Redis/BullMQ.
-- `ScheduleModule`: отримання розкладу користувача.
+- `BullModule`: integration with Redis/BullMQ.
+- `ScheduleModule`: retrieving user schedule.
 
-## Схема даних
+## Data Schema
 
-- Модель `ReminderJob`.
+- `ReminderJob` model.

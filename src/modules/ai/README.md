@@ -1,26 +1,25 @@
 # AI Module
 
-## Назначение
+## Purpose
 
-Модуль для взаємодії з ШІ (наразі заглушка).
+Module for interaction with AI (currently a stub).
 
-## Відповідальність
+## Responsibility
 
-- Генерація відповідей для діалогових сесій.
-- Надання зворотного зв'язку за повідомленнями користувача.
+- Generating responses for dialog sessions.
+- Providing feedback on user messages.
 
-## Публічне API
+## Public API
 
 `AIService`:
 
-- `generateResponse(userId, message, context)`: генерація текстової відповіді.
-- `provideFeedback(userId, message)`: аналіз помилок та поради.
+- `generateResponse(userId, message, context)`: generates a text response.
+- `provideFeedback(userId, message)`: analyzes errors and provides advice.
 
-## Залежності
+## Dependencies
 
-- Жодних (внутрішня логіка).
+- None (internal logic).
 
-## Схема даних
+## Data Schema
 
-- Відсутня (використовуються прості типи даних).
-  Richmond
+- None (simple data types are used).

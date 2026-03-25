@@ -1,48 +1,48 @@
-# Качество, линтинг и Git Workflow
+# Quality, Linting, and Git Workflow
 
-## Линтинг и форматирование
+## Linting and Formatting
 
-Обязательные инструменты:
+Mandatory tools:
 
-- `ESLint` как основной статический анализатор;
-- `Prettier` для форматирования;
-- `lint-staged` для проверки только измененных файлов в pre-commit.
+- `ESLint` as the primary static analyzer;
+- `Prettier` for formatting;
+- `lint-staged` to check only changed files in pre-commit.
 
-## Базовые правила линтинга
+## Basic Linting Rules
 
-- строгий TypeScript (`strict: true`);
-- запрещены неиспользуемые импорты;
-- обязательны type imports там, где это уместно;
-- запрещены плавающие промисы;
-- обязательна сортировка импортов;
-- нельзя оставлять предупреждения в CI;
-- нельзя отключать правила линтера без комментария и причины.
+- strict TypeScript (`strict: true`);
+- unused imports are prohibited;
+- type imports are mandatory where appropriate;
+- floating promises are prohibited;
+- import sorting is mandatory;
+- no warnings allowed in CI;
+- linter rules cannot be disabled without a comment and reason.
 
-## Правила кода
+## Code Rules
 
-- один модуль отвечает за один доменный контекст;
-- бизнес-логика не должна жить в update handlers;
-- DTO валидируются через `ValidationPipe`;
-- публичные функции и методы имеют явный return type;
-- все даты хранятся в UTC, а отображаются в таймзоне пользователя;
-- никакой бизнес-логики в cron, только orchestration.
+- one module corresponds to one domain context;
+- business logic must not reside in update handlers;
+- DTOs are validated via `ValidationPipe`;
+- public functions and methods have an explicit return type;
+- all dates are stored in UTC and displayed in the user's timezone;
+- no business logic in cron, only orchestration.
 
 ## Git hooks
 
 ### `pre-commit`
 
 - `lint-staged`
-- автоматическое форматирование markdown, json и TypeScript
+- automatic formatting of markdown, json, and TypeScript
 
 ### `pre-push`
 
 - unit tests
 
-Такой split быстрее, чем запускать полный test suite на каждый commit, и при этом сохраняет базовую дисциплину.
+This split is faster than running the full test suite on every commit, while maintaining basic discipline.
 
 ## Commit policy
 
-- один commit = одна логическая задача;
-- нельзя смешивать refactor и feature без причины;
-- для крупных изменений сначала обновляются архитектурные документы;
-- после любого изменения, влияющего на поведение, добавляется или обновляется тест.
+- one commit = one logical task;
+- do not mix refactoring and features without reason;
+- for major changes, architectural documents are updated first;
+- after any change affecting behavior, a test is added or updated.

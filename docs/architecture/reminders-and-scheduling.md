@@ -1,32 +1,32 @@
-# Расписание и напоминания
+# Schedule and Reminders
 
-## Требования
+## Requirements
 
-- пользователь выбирает таймзону;
-- пользователь выбирает дни недели;
-- пользователь выбирает одно или несколько времен;
-- расписание можно включать и выключать;
-- после любого изменения расписание должно пересчитываться.
+- user selects a timezone;
+- user selects days of the week;
+- user selects one or more times;
+- schedule can be turned on and off;
+- after any change, the schedule must be recalculated.
 
-## Подход
+## Approach
 
-1. Настройки расписания сохраняются в БД.
-2. `ScheduleModule` считает ближайшие слоты.
-3. `ReminderModule` кладет jobs в `BullMQ`.
-4. Worker отправляет напоминания в Telegram.
-5. После отправки планируется следующий горизонт задач.
+1. Schedule settings are saved in the DB.
+2. `ScheduleModule` calculates the nearest slots.
+3. `ReminderModule` places jobs in `BullMQ`.
+4. Worker sends reminders to Telegram.
+5. After sending, the next horizon of tasks is planned.
 
-## Почему не cron на каждого пользователя
+## Why not a cron for each user
 
-- неудобно поддерживать несколько времен в день;
-- неудобно учитывать таймзону пользователя;
-- сложно безопасно пересчитывать расписание после изменений;
-- отладка cron-сетки хуже, чем работа с явными jobs.
+- difficult to support multiple times per day;
+- difficult to account for the user's timezone;
+- hard to safely recalculate the schedule after changes;
+- debugging an explicit job queue is better than working with a cron grid.
 
-## Нефункциональные требования
+## Non-functional requirements
 
-- идемпотентная постановка job;
-- retry при временной ошибке Telegram API;
-- лимит на количество повторов;
-- защита от дублей;
-- журналирование `user_id`, `schedule_id`, `planned_for`.
+- idempotent job creation;
+- retry upon temporary Telegram API errors;
+- limit on the number of retries;
+- duplication protection;
+- logging of `user_id`, `schedule_id`, `planned_for`.

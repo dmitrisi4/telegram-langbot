@@ -43,7 +43,7 @@ export class OnboardingUpdate {
 
     const buttons = [
       Markup.button.callback('English', 'lang:en'),
-      Markup.button.callback('Українська', 'lang:uk'),
+      Markup.button.callback('Ukrainian', 'lang:uk'),
     ];
 
     await ctx.reply(

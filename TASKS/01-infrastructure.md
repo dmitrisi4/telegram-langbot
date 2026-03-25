@@ -1,22 +1,22 @@
 # Task 01 — Infrastructure
 
-## Мета
+## Goal
 
-- Етап: **1 (Інженерний каркас)**
-- Залежності: немає
+- Phase: **1 (Engineering Framework)**
+- Dependencies: none
 
-## Ціль
+## Objective
 
-Підготувати інфраструктурну базу: схему бази даних, підключення до Redis та BullMQ, конфігурацію середовища.
+Prepare the infrastructure base: database schema, connection to Redis and BullMQ, environment configuration.
 
 ---
 
-## Чеклист
+## Checklist
 
 ### Prisma
 
-- [x] Ініціалізувати Prisma (`npx prisma init`)
-- [x] Описати схему `prisma/schema.prisma` по `data-model.md`:
+- [x] Initialize Prisma (`npx prisma init`)
+- [x] Describe the schema in `prisma/schema.prisma` according to `data-model.md`:
   - [x] `users`
   - [x] `languages`
   - [x] `user_languages`
@@ -28,39 +28,39 @@
   - [x] `study_schedules`
   - [x] `reminder_jobs`
   - [x] `user_sessions`
-- [x] Першу міграцію: `npx prisma migrate dev --name init`
-- [x] Додати `PrismaModule` (глобальний, з `PrismaService`)
-- [x] Unit-тест на `PrismaService` (підключення)
+- [x] First migration: `npx prisma migrate dev --name init`
+- [x] Add `PrismaModule` (global, with `PrismaService`)
+- [x] Unit test for `PrismaService` (connection)
 
 ### Redis / BullMQ
 
-- [x] Додати `BullModule` в `AppModule` (підключення до Redis)
-- [x] Перевірити підключення (health-check або ручний тест)
-- [x] Визначити назви черг: `reminders`
+- [x] Add `BullModule` to `AppModule` (connection to Redis)
+- [x] Check connection (health-check or manual test)
+- [x] Define queue names: `reminders`
 
 ### Config
 
-- [x] Розширити `.env.example`: `DATABASE_URL`, `REDIS_HOST`, `REDIS_PORT`, `TELEGRAM_BOT_TOKEN`
-- [x] Перевірити валідацію конфіга через `@nestjs/config` + `joi` або схему через `class-validator`
+- [x] Expand `.env.example`: `DATABASE_URL`, `REDIS_HOST`, `REDIS_PORT`, `TELEGRAM_BOT_TOKEN`
+- [x] Verify config validation via `@nestjs/config` + `joi` or a schema via `class-validator`
 
 ### i18n
 
-- [x] Додати `nestjs-i18n` до `AppModule`
-- [x] Створити `src/i18n/` з файлами локалізації:
+- [x] Add `nestjs-i18n` to `AppModule`
+- [x] Create `src/i18n/` with localization files:
   - `en.json`
-  - `uk.json` (або інша мова за потребою)
-- [x] Базові ключі: `welcome`, `choose_language`, `choose_learning_languages`
+  - `uk.json` (or another language as needed)
+- [x] Basic keys: `welcome`, `choose_language`, `choose_learning_languages`
 
-### Infrastructure модуль
+### Infrastructure Module
 
-- [x] Папка `src/infrastructure/` (prisma, redis, bullmq адаптери)
-- [x] Переконатись, що domain services не імпортують Telegram API напряму
+- [x] `src/infrastructure/` folder (prisma, redis, bullmq adapters)
+- [x] Ensure domain services do not import the Telegram API directly
 
 ---
 
 ## Definition of Done
 
-- `npm run lint` — проходить
-- `npm run test` — проходить
-- Prisma schema відповідає `data-model.md`
-- Redis та BullMQ підключені та задокументовані в `.env.example`
+- `npm run lint` — passes
+- `npm run test` — passes
+- Prisma schema matches `data-model.md`
+- Redis and BullMQ are connected and documented in `.env.example`

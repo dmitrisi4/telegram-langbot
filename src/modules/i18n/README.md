@@ -1,24 +1,24 @@
 # I18n Module
 
-## Назначение
+## Purpose
 
-Модуль для інтернаціоналізації (багатомовності) бота.
+Module for internationalization (multi-language support) of the bot.
 
-## Відповідальність
+## Responsibility
 
-- Забезпечення перекладів для повідомлень бота (en, uk).
-- Middleware для автоматичного визначення мови користувача.
+- Providing translations for bot messages (en, uk).
+- Middleware for automatic user language detection.
 
-## Публічне API
+## Public API
 
-`I18nService` (перевикористовується з `nestjs-i18n`):
+`I18nService` (reused from `nestjs-i18n`):
 
-- `t(key, options)`: отримання перекладу за ключем.
+- `t(key, options)`: retrieves translation by key.
 
-## Залежності
+## Dependencies
 
-- `nestjs-i18n`: базова бібліотека.
+- `nestjs-i18n`: core library.
 
-## Схема даних
+## Data Schema
 
-- Файли `en.json`, `uk.json`.
+- `en.json`, `uk.json` files.

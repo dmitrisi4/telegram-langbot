@@ -19,7 +19,7 @@ export class AIService {
     // Mock implementation: echo the message or a fixed phrase
     const lang = context?.languageCode || 'en';
     if (lang === 'uk') {
-      return `Привіт! Ви сказали: "${message}". Продовжуйте практикуватись!`;
+      return `Hello! You said: "${message}". Keep practicing!`;
     }
     return `Hello! You said: "${message}". Keep practicing!`;
   }

@@ -1,28 +1,27 @@
 # User Module
 
-## Назначение
+## Purpose
 
-Модуль для керування профілями користувачів та їхньою активністю.
+Module for managing user profiles and their activity.
 
-## Відповідальність
+## Responsibility
 
-- Реєстрація нових користувачів.
-- Збереження XP та рівнів.
-- Надання базової інформації про профіль.
+- Registering new users.
+- Saving XP and levels.
+- Providing basic profile information.
 
-## Публічне API
+## Public API
 
 `UserService`:
 
-- `findOrCreate(telegramId, data)`: вхід в систему.
-- `findById(id)`: пошук за внутрішнім ID.
-- `incrementExperience(userId, amount)`: нарахування досвіду.
+- `findOrCreate(telegramId, data)`: sign in.
+- `findById(id)`: lookup by internal ID.
+- `incrementExperience(userId, amount)`: awarding experience.
 
-## Залежності
+## Dependencies
 
-- `PrismaModule`: доступ до таблиці `users`.
+- `PrismaModule`: access to the `users` table.
 
-## Схема даних
+## Data Schema
 
-- Модель `User`.
-  Richmond
+- `User` model.

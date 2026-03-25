@@ -1,37 +1,37 @@
-# Пользовательский сценарий
+# User Scenario
 
-## Первый запуск
+## First Launch
 
-1. Пользователь пишет `/start`.
-2. Бот создает профиль или поднимает существующий.
-3. Бот спрашивает удобный язык интерфейса.
-4. Бот предлагает выбрать один или несколько языков для изучения.
-5. Бот предлагает выбрать режим тестирования:
-   - пройти все тесты подряд;
-   - пройти один конкретный тест;
-   - пропустить и вернуться позже.
-6. После тестов бот предлагает настроить расписание:
-   - таймзона;
-   - дни недели;
-   - одно или несколько времен в течение дня;
-   - включить или отложить напоминания.
-7. Бот завершает onboarding и показывает главное меню.
+1. User sends `/start`.
+2. Bot creates a profile or retrieves an existing one.
+3. Bot asks for the preferred interface language.
+4. Bot prompts to select one or more languages for study.
+5. Bot offers to choose a testing mode:
+   - take all tests sequentially;
+   - take one specific test;
+   - skip and return later.
+6. After the tests, the bot offers to set up a schedule:
+   - timezone;
+   - days of the week;
+   - one or more times during the day;
+   - enable or postpone reminders.
+7. Bot completes onboarding and shows the main menu.
 
-## Основной режим
+## Main Mode
 
-Пользователь может в любой момент:
+The user can at any time:
 
-- изменить язык интерфейса;
-- изменить список изучаемых языков;
-- пройти тест заново по любому языку;
-- включить или выключить конкретный язык;
-- изменить расписание;
-- поставить напоминания на паузу;
-- возобновить обучение.
+- change the interface language;
+- change the list of languages being studied;
+- retake a test for any language;
+- turn a specific language on or off;
+- change the schedule;
+- pause reminders;
+- resume learning.
 
-## Ключевые UX-правила
+## Key UX Rules
 
-- Любой сценарий должен иметь явную кнопку выхода в меню.
-- Любой длинный сценарий разбивается на шаги с сохранением прогресса.
-- Любое действие должно быть идемпотентным.
-- Любая настройка должна редактироваться отдельно, без полного повторного onboarding.
+- Any scenario must have an explicit exit button to the menu.
+- Any long scenario is broken into steps with progress saved.
+- Any action must be idempotent.
+- Any setting should be editable separately, without full re-onboarding.

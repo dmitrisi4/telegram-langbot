@@ -1,23 +1,23 @@
 # Health Module
 
-## Назначение
+## Purpose
 
-Модуль для перевірки працездатності системи.
+Module for checking system health.
 
-## Відповідальність
+## Responsibility
 
-- Надання статусу API та бази даних через HTTP endpoint.
+- Providing API and database status via an HTTP endpoint.
 
-## Публічне API
+## Public API
 
 `HealthController`:
 
-- `GET /health`: повертає статус `ok` або `error`.
+- `GET /health`: returns status `ok` or `error`.
 
-## Залежності
+## Dependencies
 
-- `PrismaModule`: перевірка з'єднання з БД.
+- `PrismaModule`: checking DB connection.
 
-## Схема даних
+## Data Schema
 
-- `HealthResponse`: структура відповіді.
+- `HealthResponse`: response structure.

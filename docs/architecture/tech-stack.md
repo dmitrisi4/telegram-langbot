@@ -1,6 +1,6 @@
-# Технологический стек
+# Tech Stack
 
-## Базовый стек
+## Core Stack
 
 - `Node.js 20 LTS`
 - `npm 10`
@@ -9,68 +9,68 @@
 
 ## Telegram
 
-- `telegraf` как низкоуровневый Telegram SDK
-- `nestjs-telegraf` как Nest-интеграция
+- `telegraf` as the low-level Telegram SDK
+- `nestjs-telegraf` as the Nest integration
 
-Причина:
+Reason:
 
-- Nest получает привычную DI-модель и модульность;
-- Telegraf хорошо подходит для inline-кнопок, callback flow и middleware.
+- Nest gets a familiar DI model and modularity;
+- Telegraf is well-suited for inline buttons, callback flow, and middleware.
 
-## Данные
+## Data
 
-- `PostgreSQL 16` для основной БД
-- `Prisma` как ORM и схема миграций
+- `PostgreSQL 16` for the main DB
+- `Prisma` as the ORM and migration schema
 
-Причина:
+Reason:
 
-- строгая схема данных;
-- удобные миграции;
-- хорошая типизация на TypeScript;
-- прозрачная работа с отношениями между пользователем, языками, тестами и расписанием.
+- strict data schema;
+- convenient migrations;
+- good TypeScript typing;
+- transparent work with relationships between users, languages, tests, and schedules.
 
-## Фоновые задачи
+## Background Tasks
 
 - `Redis 7`
 - `BullMQ`
 
-Причина:
+Reason:
 
-- надежное планирование напоминаний;
-- retry и dead-letter сценарии;
-- отдельные worker-процессы;
-- простой контроль повторных отправок.
+- reliable reminder scheduling;
+- retry and dead-letter scenarios;
+- separate worker processes;
+- simple control of re-sending.
 
-## Валидация и конфигурация
+## Validation and Configuration
 
 - `@nestjs/config`
 - `class-validator`
 - `class-transformer`
 
-Причина:
+Reason:
 
-- DTO-валидация через `ValidationPipe`;
-- централизованная работа с env-переменными;
-- консистентная типизация входных данных.
+- DTO validation via `ValidationPipe`;
+- centralized work with env variables;
+- consistent input data typing.
 
-## Качество
+## Quality
 
 - `ESLint`
 - `Prettier`
 - `Husky`
 - `lint-staged`
 
-## Тестирование
+## Testing
 
 - `Jest`
 - `Supertest`
-- unit tests для domain/service логики
-- e2e tests для HTTP и Telegram entrypoints
+- unit tests for domain/service logic
+- e2e tests for HTTP and Telegram entrypoints
 
-## Что не берем на старте
+## What we are not taking at the start
 
-- микросервисы;
-- event bus вне очередей;
+- microservices;
+- event bus outside of queues;
 - MongoDB;
-- cron на каждого пользователя;
-- тяжелую админку до появления реального операционного запроса.
+- cron for each user;
+- heavy admin panel until a real operational request appears.

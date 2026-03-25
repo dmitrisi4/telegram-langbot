@@ -1,27 +1,27 @@
 # Admin Module
 
-## Назначение
+## Purpose
 
-Модуль для адміністрування системи: керування користувачами, мовами та перегляд статистики.
+Module for system administration: managing users, languages, and viewing statistics.
 
-## Відповідальність
+## Responsibility
 
-- Відключення користувачів від системи.
-- Керування активністю мов навчання.
-- Збір та вивід агрегованої статистики.
+- Deactivating users from the system.
+- Managing learning language activity.
+- Collecting and outputting aggregated statistics.
 
-## Публічне API
+## Public API
 
 `AdminService`:
 
-- `deactivateUser(userId)`: деактивація користувача.
-- `toggleLanguage(languageId, isActive)`: зміна статусу мови.
-- `getStats()`: отримання статистики.
+- `deactivateUser(userId)`: deactivates a user.
+- `toggleLanguage(languageId, isActive)`: changes language status.
+- `getStats()`: retrieves statistics.
 
-## Залежності
+## Dependencies
 
-- `PrismaModule`: доступ до бази даних.
+- `PrismaModule`: database access.
 
-## Схема даних
+## Data Schema
 
-- Моделі `User`, `Language`, `DialogSession`, `DialogMessage`.
+- `User`, `Language`, `DialogSession`, `DialogMessage` models.

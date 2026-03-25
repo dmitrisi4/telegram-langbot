@@ -1,56 +1,56 @@
 # Task 07 — Operational Quality
 
-## Мета
+## Goal
 
-- Етап: **6 (Операційна якість)**
-- Залежності: всі попередні задачі
+- Phase: **6 (Operational Quality)**
+- Dependencies: all previous tasks
 
-## Ціль
+## Objective
 
-Додати метрики, структуровані логи, rate limiting, базовий admin-сценарій і фінальну перевірку всього стеку.
+Add metrics, structured logging, rate limiting, basic admin scenario, and a final check of the full stack.
 
 ---
 
-## Чеклист
+## Checklist
 
 ### Structured Logging
 
-- [ ] Замінити `console.log` на структурований logger (наприклад, `pino` або winston)
-- [ ] Кожен log запис містить: `userId`, `action`, `timestamp`, `level`
-- [ ] `reminder_jobs` пишуть у лог при `sent`, `failed`, `retry`
-- [ ] Telegram errors логуються з `updateId` та `chatId`
+- [ ] Replace `console.log` with a structured logger (e.g., `pino` or `winston`)
+- [ ] Each log entry contains: `userId`, `action`, `timestamp`, `level`
+- [ ] `reminder_jobs` log on `sent`, `failed`, `retry`
+- [ ] Telegram errors are logged with `updateId` and `chatId`
 
 ### Metrics
 
-- [ ] Health endpoint `GET /api/health` повертає статус БД і Redis
-- [ ] (Опціонально) `/api/metrics` у форматі Prometheus або JSON
+- [ ] Health endpoint `GET /api/health` returns status of DB and Redis
+- [ ] (Optional) `/api/metrics` in Prometheus or JSON format
 
 ### Rate Limiting
 
-- [ ] Обмежити кількість callback updates від одного користувача (middleware)
-- [ ] Захист від флуду на `/start` (не перестворювати профіль якщо вже є)
+- [ ] Limit the number of callback updates from a single user (middleware)
+- [ ] Flood protection for `/start` (do not recreate profile if it already exists)
 
-### Admin сценарії
+### Admin Scenarios
 
-- [ ] AdminModule: список користувачів, кількість активних розкладів
-- [ ] `AdminService.deactivateUser(userId)` — вимкнути нагадування
-- [ ] `AdminService.toggleLanguage(languageId, isActive)` — включити/виключити мову з довідника
-- [ ] Доступ тільки для заздалегідь визначених `telegram_id` (конфіг)
+- [ ] AdminModule: list of users, number of active schedules
+- [ ] `AdminService.deactivateUser(userId)` — disable reminders
+- [ ] `AdminService.toggleLanguage(languageId, isActive)` — enable/disable a language from the glossary
+- [ ] Access limited to pre-defined `telegram_id`s (config)
 
-### Фінальний аудит
+### Final Audit
 
-- [ ] `npm run lint` — 0 попереджень
-- [ ] `npm run test` — 100% прохідних тестів
-- [ ] `npm run test:e2e` — проходить для `/start`, `/settings`, `/test`, `/schedule`
-- [ ] Перевірити, що немає floating promises
-- [ ] Перевірити, що всі публічні методи мають явний return type
-- [ ] Husky hooks не потребують ручного обходу
+- [ ] `npm run lint` — 0 warnings
+- [ ] `npm run test` — 100% passing tests
+- [ ] `npm run test:e2e` — passes for `/start`, `/settings`, `/test`, `/schedule`
+- [ ] Verify there are no floating promises
+- [ ] Verify all public methods have an explicit return type
+- [ ] Husky hooks do not require manual bypass
 
 ---
 
 ## Definition of Done
 
-- `npm run lint` — проходить
-- `npm run test` — проходить
-- `GET /api/health` повертає `200 OK` з інформацією про БД і Redis
-- Всі попередні E2E тести залишаються зеленими
+- `npm run lint` — passes
+- `npm run test` — passes
+- `GET /api/health` returns `200 OK` with information about DB and Redis
+- All previous E2E tests remain green

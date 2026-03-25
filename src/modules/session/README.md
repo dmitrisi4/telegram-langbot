@@ -1,27 +1,26 @@
 # Session Module
 
-## Назначение
+## Purpose
 
-Модуль для керування станом діалогу користувача з ботом.
+Module for managing the state of the user's dialog with the bot.
 
-## Відповідальність
+## Responsibility
 
-- Збереження поточного кроку onboarding або тестування.
-- Тимчасове збереження даних між повідомленнями (payload).
+- Saving the current step of onboarding or testing.
+- Temporary storage of data between messages (payload).
 
-## Публічне API
+## Public API
 
 `SessionService`:
 
-- `get(userId)`: отримання поточної сесії.
-- `set(userId, state, step, payload)`: оновлення стану.
-- `clear(userId)`: очищення сесії.
+- `get(userId)`: retrieves the current session.
+- `set(userId, state, step, payload)`: updates the state.
+- `clear(userId)`: clears the session.
 
-## Залежності
+## Dependencies
 
-- `PrismaModule`: збереження `UserSession` (persistent session).
+- `PrismaModule`: saving `UserSession` (persistent session).
 
-## Схема даних
+## Data Schema
 
-- Модель `UserSession`.
-  Richmond
+- `UserSession` model.

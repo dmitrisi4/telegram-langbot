@@ -1,27 +1,26 @@
 # Telegram Module
 
-## Назначение
+## Purpose
 
-Вхідна точка для взаємодії з ботом через Telegram API.
+Entry point for interacting with the bot via the Telegram API.
 
-## Відповідальність
+## Responsibility
 
-- Обробка повідомлень, команд та callback-запитів.
-- Робота middleware (session, i18n, rate-limit).
-- Координація між domain-модулями та користувачем.
+- Processing messages, commands, and callback requests.
+- Middleware operations (session, i18n, rate-limit).
+- Coordination between domain modules and the user.
 
-## Публічне API
+## Public API
 
 `TelegramModule`:
 
-- Набір Handlers (`OnboardingUpdate`, `PlacementTestUpdate`, `DialogUpdate`, `SettingsUpdate`, `AdminUpdate`).
+- Set of Handlers (`OnboardingUpdate`, `PlacementTestUpdate`, `DialogUpdate`, `SettingsUpdate`, `AdminUpdate`).
 
-## Залежності
+## Dependencies
 
-- `nestjs-telegraf`: інтеграція з Telegram.
-- Всі доменні модулі системи.
+- `nestjs-telegraf`: Telegram integration.
+- All domain modules of the system.
 
-## Схема даних
+## Data Schema
 
-- Відсутня (модуль відповідає за транспорт).
-  Richmond
+- None (the module is responsible for transport).

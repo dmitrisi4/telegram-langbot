@@ -1,25 +1,24 @@
 # Settings Module
 
-## Назначение
+## Purpose
 
-Модуль для зміни налаштувань профілю користувача.
+Module for changing user profile settings.
 
-## Відповідальність
+## Responsibility
 
-- Вивід меню налаштувань.
-- Координація з іншими модулями для зміни мов, розкладу та запуску тестів.
+- Displaying the settings menu.
+- Coordination with other modules for changing languages, schedule, and starting tests.
 
-## Публічне API
+## Public API
 
 `SettingsUpdate` (Telegram Handler):
 
-- `/settings`: виклик меню.
+- `/settings`: calls the menu.
 
-## Залежності
+## Dependencies
 
-- `UserModule`, `LanguageModule`, `ScheduleModule`: зміна відповідних даних.
+- `UserModule`, `LanguageModule`, `ScheduleModule`: changing the respective data.
 
-## Схема даних
+## Data Schema
 
-- Використовує існуючі моделі користувача та розкладу.
-  Richmond
+- Uses existing user and schedule models.

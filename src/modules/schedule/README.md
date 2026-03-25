@@ -1,28 +1,27 @@
 # Schedule Module
 
-## Назначение
+## Purpose
 
-Модуль для керування розкладом навчання користувача.
+Module for managing the user's study schedule.
 
-## Відповідальність
+## Responsibility
 
-- Розрахунок слотів навчання на основі таймзони.
-- Збереження обраних днів та часу.
-- Визначення наступного моменту для нагадування.
+- Calculating study slots based on timezone.
+- Saving selected days and time.
+- Determining the next moment for a reminder.
 
-## Публічне API
+## Public API
 
 `ScheduleService`:
 
-- `createOrUpdate(userId, data)`: збереження розкладу.
-- `getNextSlot(userId)`: розрахунок наступного часу навчання (luxon).
+- `createOrUpdate(userId, data)`: saves the schedule.
+- `getNextSlot(userId)`: calculates the next study time (luxon).
 
-## Залежності
+## Dependencies
 
-- `PrismaModule`: збереження `StudySchedule`.
-- `luxon`: робота з часом.
+- `PrismaModule`: saving `StudySchedule`.
+- `luxon`: time management.
 
-## Схема даних
+## Data Schema
 
-- Модель `StudySchedule`.
-  Richmond
+- `StudySchedule` model.

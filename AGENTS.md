@@ -1,16 +1,16 @@
 # AGENTS
 
-## Назначение
+## Purpose
 
-Этот файл задает правила для coding-агентов, работающих с репозиторием LangBot.
+This file defines the rules for coding agents working with the LangBot repository.
 
-## Продуктовый контекст
+## Product Context
 
-- Это Telegram-бот для обучения языкам.
-- Бот работает на `NestJS` как `modular monolith`.
-- Главные домены: пользователь, язык интерфейса, языки обучения, входной тест, расписание, напоминания, сессии диалога.
+- This is a Telegram bot for language learning.
+- The bot runs on `NestJS` as a `modular monolith`.
+- Main domains: user, interface language, learning languages, placement test, schedule, reminders, dialog sessions.
 
-## Обязательный стек
+## Mandatory Stack
 
 - `Node.js 20 LTS` (runtime, Bun-compatible)
 - `Bun` (package manager & script runner)
@@ -24,113 +24,113 @@
 
 ---
 
-## Стиль кода
+## Code Style
 
-### Общие требования
+### General Requirements
 
-- Используются **табы** для отступов (tab width = 1, как в настройках проекта).
-- Вместо `interface` используются **`type`**; props компонентов называются `PropsType`.
-- Алиасы путей (`@module/...`) обязательны в импортах — прямые относительные пути `../../` запрещены за пределами текущего модуля.
-- Нет default export'ов нигде в TypeScript-коде (`import/no-default-export: error`).
-- Импорты автоматически сортируются (`simple-import-sort`) — агент обязан соблюдать этот порядок, не переставлять вручную.
-- Неиспользуемые импорты запрещены (`unused-imports/no-unused-imports: error`).
-- Type-only импорты пишутся через `import type { … }` или `import { type … }` (`@typescript-eslint/consistent-type-imports: error`).
+- Use **tabs** for indentation (tab width = 1, as per project settings).
+- Use **`type`** instead of `interface`; component props are called `PropsType`.
+- Path aliases (`@module/...`) are mandatory in imports — direct relative paths like `../../` are forbidden outside the current module.
+- No default exports anywhere in TypeScript code (`import/no-default-export: error`).
+- Imports are auto-sorted (`simple-import-sort`) — the agent must follow this order and not rearrange manually.
+- Unused imports are prohibited (`unused-imports/no-unused-imports: error`).
+- Type-only imports are written via `import type { … }` or `import { type … }` (`@typescript-eslint/consistent-type-imports: error`).
 
-### Prettier (форматирование)
+### Prettier (Formatting)
 
-Файл конфигурации: [`prettier.config.cjs`](prettier.config.cjs)
+Configuration file: [`prettier.config.cjs`](prettier.config.cjs)
 
-| Параметр        | Значение |
-| --------------- | -------- |
-| `printWidth`    | `100`    |
-| `semi`          | `true`   |
-| `singleQuote`   | `true`   |
-| `trailingComma` | `'all'`  |
+| Parameter       | Value   |
+| --------------- | ------- |
+| `printWidth`    | `100`   |
+| `semi`          | `true`  |
+| `singleQuote`   | `true`  |
+| `trailingComma` | `'all'` |
 
-- Форматирование проверяется командой `bun run format` (только проверка).
-- Запись форматирования: `bun run format:write`.
-- `lint-staged` автоматически применяет Prettier к staged-файлам перед коммитом.
+- Formatting is checked via `bun run format` (check only).
+- Apply formatting: `bun run format:write`.
+- `lint-staged` automatically applies Prettier to staged files before commit.
 
-### ESLint (статический анализ)
+### ESLint (Static Analysis)
 
-Файл конфигурации: [`eslint.config.mjs`](eslint.config.mjs)
+Configuration file: [`eslint.config.mjs`](eslint.config.mjs)
 
-Активные правила для `*.ts`:
+Active rules for `*.ts`:
 
-| Правило                                            | Уровень | Пояснение                                                           |
+| Rule                                               | Level   | Explanation                                                         |
 | -------------------------------------------------- | ------- | ------------------------------------------------------------------- |
-| `@typescript-eslint/explicit-function-return-type` | `error` | Явный return type **обязателен** для всех функций и методов         |
-| `@typescript-eslint/no-floating-promises`          | `error` | Все промисы должны быть `await`-ed или обработаны через `.catch()`  |
-| `@typescript-eslint/no-misused-promises`           | `error` | Промисы не передаются туда, где ожидается `void` (кроме аргументов) |
-| `@typescript-eslint/consistent-type-imports`       | `error` | Type import — через `inline-type-imports`                           |
-| `@typescript-eslint/no-unused-vars`                | `off`   | Покрывается `unused-imports`                                        |
-| `import/no-default-export`                         | `error` | Default export запрещен                                             |
-| `simple-import-sort/imports`                       | `error` | Импорты автосортируются                                             |
-| `simple-import-sort/exports`                       | `error` | Экспорты автосортируются                                            |
-| `unused-imports/no-unused-imports`                 | `error` | Неиспользуемые импорты запрещены                                    |
+| `@typescript-eslint/explicit-function-return-type` | `error` | Explicit return type is **mandatory** for all functions and methods |
+| `@typescript-eslint/no-floating-promises`          | `error` | All promises must be `await`-ed or handled via `.catch()`           |
+| `@typescript-eslint/no-misused-promises`           | `error` | Promises are not passed where `void` is expected (except arguments) |
+| `@typescript-eslint/consistent-type-imports`       | `error` | Type import via `inline-type-imports`                               |
+| `@typescript-eslint/no-unused-vars`                | `off`   | Covered by `unused-imports`                                         |
+| `import/no-default-export`                         | `error` | Default export is forbidden                                         |
+| `simple-import-sort/imports`                       | `error` | Imports are auto-sorted                                             |
+| `simple-import-sort/exports`                       | `error` | Exports are auto-sorted                                             |
+| `unused-imports/no-unused-imports`                 | `error` | Unused imports are prohibited                                       |
 
-Исключения:
+Exceptions:
 
-- В `*.spec.ts` / `*.e2e-spec.ts` правило `explicit-function-return-type` отключено.
-- В JS-файлах (`*.js`, `*.cjs`, `*.mjs`) разрешён `console`.
+- In `*.spec.ts` / `*.e2e-spec.ts`, the `explicit-function-return-type` rule is disabled.
+- In JS files (`*.js`, `*.cjs`, `*.mjs`), `console` is allowed.
 
-Команда проверки: `bun run lint` (`eslint . --max-warnings=0`).  
-**Ноль предупреждений допустимо** — любое предупреждение блокирует коммит через `lint-staged`.
+Check command: `bun run lint` (`eslint . --max-warnings=0`).  
+**Zero warnings allowed** — any warning blocks the commit via `lint-staged`.
 
 ---
 
-## Правила коммитов
+## Commit Rules
 
-Формат коммита: `<branch-name>: <type>(<scope>): <short description>`
+Commit format: `<branch-name>: <type>(<scope>): <short description>`
 
-Пример:
+Example:
 
 ```
 feat/user-onboarding: feat(user): add placement test flow
 ```
 
-**Conventional Commits** (обязательно):
+**Conventional Commits** (mandatory):
 
-| Тип        | Когда использовать                  |
+| Type       | When to use                         |
 | ---------- | ----------------------------------- |
-| `feat`     | Новая функциональность              |
-| `fix`      | Исправление бага                    |
-| `refactor` | Рефакторинг без изменения поведения |
-| `test`     | Добавление / правка тестов          |
-| `docs`     | Документация                        |
-| `chore`    | Сборка, зависимости, конфигурация   |
-| `perf`     | Улучшение производительности        |
-| `ci`       | Изменения CI/CD                     |
+| `feat`     | New functionality                   |
+| `fix`      | Bug fix                             |
+| `refactor` | Refactoring without behavior change |
+| `test`     | Adding / editing tests              |
+| `docs`     | Documentation                       |
+| `chore`    | Build, dependencies, configuration  |
+| `perf`     | Performance improvement             |
+| `ci`       | CI/CD changes                       |
 
-Правила:
+Rules:
 
-- Имя ветки — **обязательный префикс** сообщения коммита.
-- `scope` — имя NestJS-модуля или домена (например, `user`, `schedule`, `reminder`).
-- Описание — в нижнем регистре, без точки в конце, на английском.
-- Один коммит = одна техническая задача. Смешивать feature + cleanup запрещено без явного объяснения.
-- Сообщение коммита не должно превышать 72 символа в первой строке (без учёта префикса ветки).
-
----
-
-## Правила тестирования
-
-- Любой новый use case (сервис, обработчик, утилита) **обязан** сопровождаться unit-тестом (`*.spec.ts`).
-- Новые HTTP / Telegram entrypoints должны покрываться e2e-тестами (`*.e2e-spec.ts`).
-- Тесты запускаются с флагом `--runInBand` (последовательно) для стабильности с БД.
-- Команды:
-  - `bun run test` — unit-тесты
-  - `bun run test:cov` — с отчётом покрытия
-  - `bun run test:e2e` — e2e-тесты
-- Моки внешних зависимостей (Prisma, Redis, Telegraf) выносятся в `__mocks__` или `test/helpers`.
-- Тест проверяет **поведение**, а не реализацию — не мокируй приватные методы без крайней необходимости.
-- Тесты не должны зависеть от порядка выполнения и не оставлять side effects (cleanup в `afterEach`/`afterAll`).
-- В тестах `explicit-function-return-type` отключен — типы выводятся автоматически.
+- Branch name is a **mandatory prefix** of the commit message.
+- `scope` — name of the NestJS module or domain (e.g., `user`, `schedule`, `reminder`).
+- Description — lowercase, no period at the end, in English.
+- One commit = one technical task. Mixing feature + cleanup is forbidden without explicit explanation.
+- Commit message must not exceed 72 characters in the first line (excluding branch prefix).
 
 ---
 
-## JSDoc и комментирование
+## Testing Rules
 
-- **JSDoc обязателен** для всех публичных методов, сервисов, DTO и утилит:
+- Every new use case (service, handler, utility) **must** be accompanied by a unit test (`*.spec.ts`).
+- New HTTP / Telegram entrypoints must be covered by e2e tests (`*.e2e-spec.ts`).
+- Tests run with the `--runInBand` flag (sequentially) for DB stability.
+- Commands:
+  - `bun run test` — unit tests
+  - `bun run test:cov` — with coverage report
+  - `bun run test:e2e` — e2e tests
+- Mocks for external dependencies (Prisma, Redis, Telegraf) are placed in `__mocks__` or `test/helpers`.
+- Tests check **behavior**, not implementation — do not mock private methods unless absolutely necessary.
+- Tests must not depend on execution order and must not leave side effects (cleanup in `afterEach`/`afterAll`).
+- In tests, `explicit-function-return-type` is disabled — types are inferred automatically.
+
+---
+
+## JSDoc and Commenting
+
+- **JSDoc is mandatory** for all public methods, services, DTOs, and utilities:
   ```ts
   /**
    * Finds an active session for the given user.
@@ -141,22 +141,20 @@ feat/user-onboarding: feat(user): add placement test flow
    */
   async findActiveSession(userId: number): Promise<Session | null> { … }
   ```
-- Минимальный JSDoc включает: краткое описание + `@param` + `@returns`; для ошибок — `@throws`.
-- Сложные алгоритмы, нетривиальные условия и неочевидные обходы обязательно сопровождаются inline-комментарием `//` с объяснением **почему**, а не **что**.
-- Комментарии `// TODO:` и `// FIXME:` разрешены, но должны содержать ссылку на задачу или краткое объяснение.
-- Закомментированный код без объяснения — запрещён; удаляй или оформляй как явный TODO.
-- Комментарии пишутся на **английском языке**.
+- Minimal JSDoc includes: brief description + `@param` + `@returns`; for errors — `@throws`.
+- Complex algorithms, non-trivial conditions, and non-obvious workarounds must be accompanied by an inline `//` comment explaining **why**, not **what**.
+- `// TODO:` and `// FIXME:` comments are allowed but must contain a link to a task or a brief explanation.
+- Commented-out code without explanation is forbidden; delete it or format it as an explicit TODO.
+- Comments are written in **English**.
 
 ---
 
-## README модулей
+## Module READMEs
 
-Каждый NestJS-модуль в `src/` **обязан** содержать `README.md` со следующей структурой:
+Every NestJS module in `src/` **must** contain a `README.md` with the following structure:
 
 ```md
 # <Module Name>
-
-## Назначение
 
 Краткое описание — что делает модуль, какой домен покрывает.
 

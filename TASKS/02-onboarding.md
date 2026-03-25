@@ -1,62 +1,62 @@
 # Task 02 — Onboarding
 
-## Мета
+## Goal
 
-- Етап: **2 (Onboarding)**
-- Залежності: `01-infrastructure.md`
+- Phase: **2 (Onboarding)**
+- Dependencies: `01-infrastructure.md`
 
-## Ціль
+## Objective
 
-Реалізувати повний сценарій першого запуску бота: від `/start` до завершення onboarding з показом головного меню.
+Implement the full scenario for the first bot launch: from `/start` to completing onboarding and showing the main menu.
 
 ---
 
-## Чеклист
+## Checklist
 
 ### UserModule
 
-- [x] `UserService.findOrCreate(telegramId, data)` — знайти або створити користувача
+- [x] `UserService.findOrCreate(telegramId, data)` — find or create a user
 - [x] `UserService.updateInterfaceLanguage(userId, lang)`
 - [x] `UserService.updateOnboardingStatus(userId, status)`
-- [x] Unit-тести для `UserService`
+- [x] Unit tests for `UserService`
 
 ### SessionModule
 
-- [x] `SessionService.get(userId)` — отримати поточний стан діалогу
-- [x] `SessionService.set(userId, state, step?, payload?)` — записати стан
-- [x] `SessionService.clear(userId)` — скинути сесію
-- [x] Зберігати в Redis з TTL
-- [x] Unit-тести для `SessionService`
+- [x] `SessionService.get(userId)` — get current dialog state
+- [x] `SessionService.set(userId, state, step?, payload?)` — record state
+- [x] `SessionService.clear(userId)` — reset session
+- [x] Store in Redis with TTL
+- [x] Unit tests for `SessionService`
 
 ### LanguageModule
 
-- [x] Seed-скрипт: початкові записи в `languages` (en, uk, de, fr, es, …)
-- [x] `LanguageService.findAll()` — список всіх активних мов
+- [x] Seed script: initial entries in `languages` (en, uk, de, fr, es, …)
+- [x] `LanguageService.findAll()` — list of all active languages
 - [x] `LanguageService.addUserLanguage(userId, languageId)`
 - [x] `LanguageService.getUserLanguages(userId)`
-- [x] Unit-тести для `LanguageService`
+- [x] Unit tests for `LanguageService`
 
 ### TelegramModule (onboarding handlers)
 
-- [x] `/start` → `findOrCreate` → якщо вже онбордингований → `idle`, якщо ні → `onboarding.interface-language`
-- [x] State `onboarding.interface-language`: показати inline-кнопки з мовами інтерфейсу
-- [x] State `onboarding.learning-languages`: показати мови для вивчення (чекбокси)
-- [x] State `onboarding.test-mode`: вибір режиму тестування (всі / один / пропустити)
-- [x] State `onboarding.schedule-timezone`: введення таймзони
-- [x] Завершення → `onboarding_status = completed` → показати головне меню
-- [x] Callback payload валідація (короткі, передбачувані ID)
-- [x] `/menu` → перехід в `idle` з головного меню з будь-якого стану
+- [x] `/start` → `findOrCreate` → if already onboarded → `idle`, if not → `onboarding.interface-language`
+- [x] State `onboarding.interface-language`: show inline buttons with interface languages
+- [x] State `onboarding.learning-languages`: show languages for study (checkboxes)
+- [x] State `onboarding.test-mode`: select testing mode (all / one / skip)
+- [x] State `onboarding.schedule-timezone`: input timezone
+- [x] Completion → `onboarding_status = completed` → show main menu
+- [x] Callback payload validation (short, predictable IDs)
+- [x] `/menu` → transition to `idle` from the main menu from any state
 
 ### i18n
 
-- [x] Ключі для onboarding: `onboarding.*`
-- [x] Використання `interface_language` користувача для вибору локалі
+- [x] Keys for onboarding: `onboarding.*`
+- [x] Use the user's `interface_language` to select locale
 
 ---
 
 ## Definition of Done
 
-- [x] `npm run lint` — проходить
-- [x] `npm run test` — проходить
-- [x] E2E тест для `/start` flow (мок Telegram)
-- [x] Сесія відновлюється після рестарту процесу
+- [x] `npm run lint` — passes
+- [x] `npm run test` — passes
+- [x] E2E test for `/start` flow (Telegram mock)
+- [x] Session is restored after process restart

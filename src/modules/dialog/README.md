@@ -1,29 +1,28 @@
 # Dialog Module
 
-## Назначение
+## Purpose
 
-Модуль керування інтерактивними діалоговими сесіями.
+Module for managing interactive dialog sessions.
 
-## Відповідальність
+## Responsibility
 
-- Створення та завершення сесій.
-- Логування повідомлень користувача та асистента.
-- Координація з AI сервісом.
+- Creating and ending sessions.
+- Logging user and assistant messages.
+- Coordination with the AI service.
 
-## Публічне API
+## Public API
 
 `DialogSessionService`:
 
-- `startSession(userId, languageId)`: початок нової практики.
-- `handleUserMessage(sessionId, content)`: обробка повідомлення та отримання відповіді.
-- `endSession(sessionId)`: завершення та статистика.
+- `startSession(userId, languageId)`: starts a new practice session.
+- `handleUserMessage(sessionId, content)`: processes a message and gets a response.
+- `endSession(sessionId)`: completion and statistics.
 
-## Залежності
+## Dependencies
 
-- `PrismaModule`: збереження історії.
-- `AIModule`: генерація відповідей.
+- `PrismaModule`: history saving.
+- `AIModule`: response generation.
 
-## Схема даних
+## Data Schema
 
-- Моделі `DialogSession`, `DialogMessage`.
-  Richmond
+- `DialogSession`, `DialogMessage` models.

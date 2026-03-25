@@ -1,6 +1,6 @@
-# Модель данных
+# Data Model
 
-## Основные сущности
+## Key Entities
 
 ### `users`
 
@@ -110,9 +110,9 @@
 - `payload`
 - `expires_at`
 
-## Инварианты
+## Invariants
 
-- Один пользователь имеет один `interface_language`, но несколько `learning_languages`.
-- По одному языку может быть несколько попыток теста, но только одна последняя считается актуальной.
-- У пользователя одно активное расписание, но оно может включать несколько дней и времен.
-- У пользователя не может быть двух активных reminder jobs на один и тот же момент.
+- A user has one `interface_language` but multiple `learning_languages`.
+- There can be multiple test attempts for one language, but only the last one is considered current.
+- A user has one active schedule, but it can include multiple days and times.
+- A user cannot have two active reminder jobs for the same moment.

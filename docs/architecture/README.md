@@ -1,59 +1,59 @@
-# Архитектура LangBot
+# LangBot Architecture
 
-## Цель
+## Goal
 
-Собрать Telegram-бота на NestJS для обучения языкам, который:
+Build a Telegram bot on NestJS for language learning that:
 
-- спрашивает язык интерфейса при первом входе;
-- позволяет выбрать один или несколько языков для изучения;
-- проводит входной тест по выбранным языкам;
-- позволяет пройти все тесты подряд или только часть;
-- в любой момент дает изменить настройки;
-- присылает напоминания о занятиях по выбранным дням и времени.
+- asks for the interface language upon first entry;
+- allows selecting one or more languages for study;
+- conducts a placement test for the selected languages;
+- allows taking all tests sequentially or just a portion;
+- provides the ability to change settings at any time;
+- sends lesson reminders on selected days and times.
 
-## Архитектурный стиль
+## Architectural Style
 
-- `Modular monolith` на `NestJS`.
-- Telegram-слой отделен от бизнес-логики.
-- Состояние диалога хранится вне памяти процесса.
-- Рассылки и напоминания работают через очередь фоновых задач.
-- Все внешние интеграции изолированы в инфраструктурных модулях.
+- `Modular monolith` on `NestJS`.
+- Telegram layer is separated from business logic.
+- Dialog state is stored outside of process memory.
+- Mailings and reminders work through a background task queue.
+- All external integrations are isolated in infrastructure modules.
 
-## Основные решения
+## Key Decisions
 
-- Один backend-сервис для API, Telegram update handlers и orchestration.
-- Отдельный worker-процесс для фоновых задач и напоминаний.
-- `PostgreSQL` для бизнес-данных.
-- `Redis + BullMQ` для очередей и временного состояния.
-- Четкое разделение `interface_language` и `learning_languages`.
+- A single backend service for API, Telegram update handlers, and orchestration.
+- A separate worker process for background tasks and reminders.
+- `PostgreSQL` for business data.
+- `Redis + BullMQ` for queues and temporary state.
+- Clear separation between `interface_language` and `learning_languages`.
 
-## Границы MVP
+## MVP Boundaries
 
-В MVP входят:
+Included in MVP:
 
-- onboarding через Telegram;
-- выбор языков обучения;
-- входной тест;
-- сохранение уровня по каждому языку;
-- настройка расписания;
-- напоминания по расписанию;
-- перенастройка через меню.
+- onboarding via Telegram;
+- learning language selection;
+- placement test;
+- level saving for each language;
+- schedule configuration;
+- scheduled reminders;
+- reconfiguration via menu.
 
-Не входят в MVP:
+Not included in MVP:
 
-- отдельная веб-панель;
-- AI-генерация контента;
-- voice / speech функции;
-- сложная геймификация.
+- separate web panel;
+- AI content generation;
+- voice / speech functions;
+- complex gamification.
 
-## Навигация
+## Navigation
 
-- [Пользовательский сценарий](./product-flow.md)
-- [Технологический стек](./tech-stack.md)
-- [Модули и границы](./modules.md)
-- [Модель данных](./data-model.md)
-- [Диалоги и состояние](./dialog-and-session.md)
-- [Расписание и напоминания](./reminders-and-scheduling.md)
-- [Качество, линтинг и git workflow](./quality-standards.md)
-- [Стратегия тестирования](./testing.md)
-- [План поставки](./roadmap.md)
+- [User Scenario](./product-flow.md)
+- [Tech Stack](./tech-stack.md)
+- [Modules and Boundaries](./modules.md)
+- [Data Model](./data-model.md)
+- [Dialogs and State](./dialog-and-session.md)
+- [Schedule and Reminders](./reminders-and-scheduling.md)
+- [Quality, Linting, and Git Workflow](./quality-standards.md)
+- [Testing Strategy](./testing.md)
+- [Roadmap](./roadmap.md)

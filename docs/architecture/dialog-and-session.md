@@ -1,21 +1,21 @@
-# Диалоги и состояние
+# Dialogs and Session
 
-## Почему нужен state store
+## Why a state store is needed
 
-Telegram-бот живет в последовательности коротких сообщений и callback updates. Без внешнего хранилища состояния:
+A Telegram bot lives in a sequence of short messages and callback updates. Without an external state store:
 
-- теряется прогресс длинных сценариев;
-- сложно масштабировать приложение на несколько инстансов;
-- невозможно безопасно переживать рестарты.
+- progress of long scenarios is lost;
+- it is difficult to scale the application to multiple instances;
+- it is impossible to safely survive restarts.
 
-## Подход
+## Approach
 
-- хранить состояние диалога в `Redis` или в БД;
-- все шаги оформлять как явные state transitions;
-- хранить TTL на незавершенные сценарии;
-- давать пользователю кнопку возврата в меню.
+- store dialog state in `Redis` or in the DB;
+- design all steps as explicit state transitions;
+- maintain TTL for incomplete scenarios;
+- provide the user with a button to return to the menu.
 
-## Целевые состояния
+## Target States
 
 - `idle`
 - `onboarding.interface-language`
@@ -30,9 +30,9 @@ Telegram-бот живет в последовательности коротк�
 - `settings.test`
 - `settings.schedule`
 
-## Правила
+## Rules
 
-- Один update изменяет максимум один state transition.
-- В каждом state есть owner-handler.
-- Любой state умеет корректно обработать `/menu`.
-- Telegram payload должен содержать только безопасные идентификаторы, без доверия к произвольному клиентскому вводу.
+- One update changes at most one state transition.
+- Each state has an owner-handler.
+- Any state knows how to correctly handle `/menu`.
+- Telegram payload must contain only safe identifiers, without trusting arbitrary client input.

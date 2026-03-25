@@ -1,25 +1,25 @@
 # Language Module
 
-## Назначение
+## Purpose
 
-Модуль для керування довідником мов навчання та мовами користувачів.
+Module for managing the learning language glossary and user languages.
 
-## Відповідальність
+## Responsibility
 
-- Збереження та вилучення списку доступних мов.
-- Керування прогресом користувача у вивченні мов.
+- Saving and retrieving the list of available languages.
+- Managing user progress in language learning.
 
-## Публічне API
+## Public API
 
 `LanguageService`:
 
-- `findAllActive()`: список доступних мов.
-- `addUserLanguage(userId, languageId)`: додавання мови навчання користувачу.
+- `findAllActive()`: list of available languages.
+- `addUserLanguage(userId, languageId)`: adding a learning language to a user.
 
-## Залежності
+## Dependencies
 
-- `PrismaModule`: доступ до таблиць `languages`, `user_languages`.
+- `PrismaModule`: access to `languages`, `user_languages` tables.
 
-## Схема даних
+## Data Schema
 
-- Моделі `Language`, `UserLanguage`.
+- `Language`, `UserLanguage` models.
