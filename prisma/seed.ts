@@ -11,6 +11,7 @@ const LANGUAGES = [
   { code: 'de', name: 'Deutsch' },
   { code: 'fr', name: 'Français' },
   { code: 'es', name: 'Español' },
+  { code: 'ru', name: 'Русский' },
 ];
 
 async function main(): Promise<void> {

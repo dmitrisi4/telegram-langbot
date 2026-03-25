@@ -42,8 +42,14 @@ export class OnboardingUpdate {
     await this.sessionService.set(ctx.user.id, 'onboarding.interface-language');
 
     const buttons = [
-      Markup.button.callback('English', 'lang:en'),
-      Markup.button.callback('Ukrainian', 'lang:uk'),
+      [
+        Markup.button.callback('🇺🇸 English', 'lang:en'),
+        Markup.button.callback('🇺🇦 Українська', 'lang:uk'),
+      ],
+      [
+        Markup.button.callback('🇷🇺 Русский', 'lang:ru'),
+        Markup.button.callback('🇪🇸 Español', 'lang:es'),
+      ],
     ];
 
     await ctx.reply(
@@ -166,6 +172,29 @@ export class OnboardingUpdate {
     });
 
     await ctx.editMessageText(await this.t(ctx, 'onboarding.select_timezone'));
+    await ctx.answerCbQuery();
+  }
+
+  @Action('onboarding:interface')
+  async onInterfaceLangTrigger(@Ctx() ctx: AppContext): Promise<void> {
+    if (!ctx.user) return;
+    await this.sessionService.set(ctx.user.id, 'onboarding.interface-language');
+
+    const buttons = [
+      [
+        Markup.button.callback('🇺🇸 English', 'lang:en'),
+        Markup.button.callback('🇺🇦 Українська', 'lang:uk'),
+      ],
+      [
+        Markup.button.callback('🇷🇺 Русский', 'lang:ru'),
+        Markup.button.callback('🇪🇸 Español', 'lang:es'),
+      ],
+    ];
+
+    await ctx.editMessageText(
+      await this.t(ctx, 'onboarding.select_interface'),
+      Markup.inlineKeyboard(buttons),
+    );
     await ctx.answerCbQuery();
   }
 

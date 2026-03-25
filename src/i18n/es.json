@@ -1,0 +1,22 @@
+{
+  "onboarding": {
+    "welcome": "¡Bienvenido!",
+    "select_interface": "Por favor, elige tu idioma de interfaz:",
+    "select_learning": "¿Qué idiomas te gustaría aprender? (Puedes elegir varios)",
+    "select_test_mode": "¿Te gustaría realizar una prueba de nivel para los idiomas seleccionados?",
+    "select_timezone": "Por favor, introduce tu zona horaria (por ejemplo, UTC, Europe/Madrid, etc.):",
+    "invalid_timezone": "Zona horaria no válida. Por favor, inténtalo de nuevo (por ejemplo, Europe/Madrid):",
+    "select_days": "¿Qué días te gustaría estudiar? (Selecciona varios)",
+    "enter_times": "Por favor, introduce las horas de estudio (por ejemplo, 09:00, 18:30):",
+    "completed_final": "¡Registro completado! Bienvenido a LangBot.",
+    "btn": {
+      "done": "Hecho",
+      "test_all": "Probar todos los idiomas",
+      "test_single": "Probar un idioma",
+      "test_skip": "Omitir por ahora"
+    }
+  },
+  "menu": {
+    "main": "Menú principal"
+  }
+}
