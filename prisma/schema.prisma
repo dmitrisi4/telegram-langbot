@@ -1,0 +1,251 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+	provider        = "prisma-client-js"
+	previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+	provider = "postgresql"
+}
+
+
+// ---------------------------------------------------------------------------
+// Users
+// ---------------------------------------------------------------------------
+
+model User {
+	id                 Int       @id @default(autoincrement())
+	telegram_id        BigInt    @unique
+	username           String?
+	first_name         String?
+	last_name          String?
+	interface_language String    @default("en")
+	timezone           String    @default("UTC")
+	onboarding_status  String    @default("pending")
+	is_active          Boolean   @default(true)
+	total_xp           Int       @default(0)
+	created_at         DateTime  @default(now())
+	updated_at         DateTime  @updatedAt
+
+	user_languages          UserLanguage[]
+	placement_test_attempts PlacementTestAttempt[]
+	user_test_queue         UserTestQueue[]
+	study_schedules         StudySchedule[]
+	reminder_jobs           ReminderJob[]
+	user_sessions           UserSession[]
+	dialog_sessions         DialogSession[]
+
+	@@map("users")
+}
+
+// ---------------------------------------------------------------------------
+// Languages
+// ---------------------------------------------------------------------------
+
+model Language {
+	id        Int     @id @default(autoincrement())
+	code      String  @unique
+	name      String
+	is_active Boolean @default(true)
+
+	user_languages          UserLanguage[]
+	placement_tests         PlacementTest[]
+	placement_test_attempts PlacementTestAttempt[]
+	user_test_queue         UserTestQueue[]
+	dialog_sessions         DialogSession[]
+
+	@@map("languages")
+}
+
+// ---------------------------------------------------------------------------
+// User Languages
+// ---------------------------------------------------------------------------
+
+model UserLanguage {
+	id                    Int       @id @default(autoincrement())
+	user_id               Int
+	language_id           Int
+	status                String    @default("active")
+	current_level         String?
+	last_test_attempt_id  Int?
+	created_at            DateTime  @default(now())
+	updated_at            DateTime  @updatedAt
+
+	user     User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+	language Language @relation(fields: [language_id], references: [id])
+
+	@@unique([user_id, language_id])
+	@@map("user_languages")
+}
+
+// ---------------------------------------------------------------------------
+// Placement Tests
+// ---------------------------------------------------------------------------
+
+model PlacementTest {
+	id          Int     @id @default(autoincrement())
+	language_id Int
+	version     Int     @default(1)
+	title       String
+	is_active   Boolean @default(true)
+
+	language  Language                @relation(fields: [language_id], references: [id])
+	questions PlacementTestQuestion[]
+	attempts  PlacementTestAttempt[]
+
+	@@map("placement_tests")
+}
+
+model PlacementTestQuestion {
+	id                     Int    @id @default(autoincrement())
+	placement_test_id      Int
+	order                  Int
+	type                   String
+	difficulty             String
+	question_payload       Json
+	correct_answer_payload Json
+
+	placement_test PlacementTest          @relation(fields: [placement_test_id], references: [id], onDelete: Cascade)
+	answers        PlacementTestAnswer[]
+
+	@@map("placement_test_questions")
+}
+
+model PlacementTestAttempt {
+	id                Int       @id @default(autoincrement())
+	user_id           Int
+	language_id       Int
+	placement_test_id Int
+	status            String    @default("in_progress")
+	score             Float?
+	detected_level    String?
+	started_at        DateTime  @default(now())
+	completed_at      DateTime?
+
+	user           User                  @relation(fields: [user_id], references: [id], onDelete: Cascade)
+	language       Language              @relation(fields: [language_id], references: [id])
+	placement_test PlacementTest         @relation(fields: [placement_test_id], references: [id])
+	answers        PlacementTestAnswer[]
+
+	@@map("placement_test_attempts")
+}
+
+model PlacementTestAnswer {
+	id             Int     @id @default(autoincrement())
+	attempt_id     Int
+	question_id    Int
+	answer_payload Json
+	is_correct     Boolean
+
+	attempt  PlacementTestAttempt  @relation(fields: [attempt_id], references: [id], onDelete: Cascade)
+	question PlacementTestQuestion @relation(fields: [question_id], references: [id])
+
+	@@map("placement_test_answers")
+}
+
+// ---------------------------------------------------------------------------
+// User Test Queue
+// ---------------------------------------------------------------------------
+
+model UserTestQueue {
+	id          Int    @id @default(autoincrement())
+	user_id     Int
+	language_id Int
+	status      String @default("pending")
+	position    Int
+
+	user     User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+	language Language @relation(fields: [language_id], references: [id])
+
+	@@map("user_test_queue")
+}
+
+// ---------------------------------------------------------------------------
+// Study Schedules
+// ---------------------------------------------------------------------------
+
+model StudySchedule {
+	id           Int      @id @default(autoincrement())
+	user_id      Int      @unique
+	timezone     String
+	is_enabled   Boolean  @default(true)
+	days_of_week Int[]
+	times_of_day String[]
+	created_at   DateTime @default(now())
+	updated_at   DateTime @updatedAt
+
+	user          User          @relation(fields: [user_id], references: [id], onDelete: Cascade)
+	reminder_jobs ReminderJob[]
+
+	@@map("study_schedules")
+}
+
+// ---------------------------------------------------------------------------
+// Reminder Jobs
+// ---------------------------------------------------------------------------
+
+model ReminderJob {
+	id            Int       @id @default(autoincrement())
+	user_id       Int
+	schedule_id   Int
+	planned_for   DateTime
+	status        String    @default("pending")
+	sent_at       DateTime?
+	error_message String?
+
+	user     User          @relation(fields: [user_id], references: [id], onDelete: Cascade)
+	schedule StudySchedule @relation(fields: [schedule_id], references: [id], onDelete: Cascade)
+
+	@@unique([user_id, planned_for])
+	@@map("reminder_jobs")
+}
+
+// ---------------------------------------------------------------------------
+// User Sessions
+// ---------------------------------------------------------------------------
+
+model UserSession {
+	id         Int      @id @default(autoincrement())
+	user_id    Int      @unique
+	state      String
+	step       String?
+	payload    Json?
+	expires_at DateTime
+
+	user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+	@@map("user_sessions")
+}
+
+// ---------------------------------------------------------------------------
+// Dialog Sessions
+// ---------------------------------------------------------------------------
+
+model DialogSession {
+	id          Int       @id @default(autoincrement())
+	user_id     Int
+	language_id Int
+	status      String    @default("active") // "active", "completed"
+	created_at  DateTime  @default(now())
+	ended_at    DateTime?
+
+	user     User            @relation(fields: [user_id], references: [id], onDelete: Cascade)
+	language Language        @relation(fields: [language_id], references: [id])
+	messages DialogMessage[]
+
+	@@map("dialog_sessions")
+}
+
+model DialogMessage {
+	id         Int      @id @default(autoincrement())
+	session_id Int
+	role       String // "user", "assistant"
+	content    String
+	created_at DateTime @default(now())
+
+	session DialogSession @relation(fields: [session_id], references: [id], onDelete: Cascade)
+
+	@@map("dialog_messages")
+}

@@ -1,0 +1,22 @@
+{
+  "onboarding": {
+    "welcome": "Welcome!",
+    "select_interface": "Please choose your interface language:",
+    "select_learning": "Which languages would you like to learn? (You can choose multiple)",
+    "select_test_mode": "Would you like to take a placement test for the selected languages?",
+    "select_timezone": "Please enter your timezone (e.g. UTC, Europe/Kyiv, etc.):",
+    "invalid_timezone": "Invalid timezone. Please try again (e.g. Europe/Kyiv):",
+    "select_days": "Which days would you like to study? (Select multiple)",
+    "enter_times": "Please enter the times for study (e.g. 09:00, 18:30):",
+    "completed_final": "Onboarding completed! Welcome to LangBot.",
+    "btn": {
+      "done": "Done",
+      "test_all": "Test all languages",
+      "test_single": "Test one language",
+      "test_skip": "Skip for now"
+    }
+  },
+  "menu": {
+    "main": "Main Menu"
+  }
+}
