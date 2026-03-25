@@ -156,74 +156,74 @@ Every NestJS module in `src/` **must** contain a `README.md` with the following 
 ```md
 # <Module Name>
 
-Краткое описание — что делает модуль, какой домен покрывает.
+Brief description — what the module does, which domain it covers.
 
-## Ответственность
+## Responsibility
 
-- Что входит в зону ответственности модуля.
-- Что явно НЕ входит (границы).
+- What is included in the module's area of responsibility.
+- What is explicitly NOT included (boundaries).
 
-## Публичное API
+## Public API
 
-Список экспортируемых сервисов / провайдеров с кратким описанием.
+List of exported services / providers with brief descriptions.
 
-## Зависимости
+## Dependencies
 
-Другие модули, которые импортируются (и почему).
+Other modules that are imported (and why).
 
-## Схема данных
+## Data Schema
 
-Ссылки на модели Prisma или DTO, которые использует модуль.
+Links to Prisma models or DTOs that the module uses.
 
-## Команды
+## Commands
 
-(если есть специфические bun-скрипты для модуля)
+(if there are specific bun scripts for the module)
 ```
 
-- README обновляется при изменении структуры модуля, публичного API или зависимостей.
-- Создание нового модуля без README не проходит Definition of Done.
+- README is updated when the module structure, public API, or dependencies change.
+- Creating a new module without a README does not pass the Definition of Done.
 
 ---
 
-## Инженерные правила
+## Engineering Rules
 
-- Сначала обновляй архитектурные документы, если меняется структура или доменные границы.
-- Не размещай бизнес-логику в Telegram handlers.
-- Не смешивай `interface_language` и `learning_languages`.
-- Не храни stateful flow только в памяти процесса.
-- Для любых пользовательских сценариев сохраняй возможность безопасно продолжить диалог после рестарта.
-- Все асинхронные операции должны быть обработаны без `floating promises`.
-- Любые публичные методы и функции должны иметь явный return type.
-- Валидация входных DTO обязательна.
-- Нельзя отключать линтер или тесты, чтобы "протащить" изменение.
+- Update architectural documents first if the structure or domain boundaries change.
+- Do not place business logic in Telegram handlers.
+- Do not mix `interface_language` and `learning_languages`.
+- Do not store stateful flow only in process memory.
+- For any user scenarios, maintain the ability to safely continue the dialog after a restart.
+- All asynchronous operations must be handled without floating promises.
+- All public methods and functions must have an explicit return type.
+- Validation of input DTOs is mandatory.
+- Do not disable the linter or tests to "push" a change through.
 
-## Правила изменений
+## Rules for Changes
 
-- Одно изменение должно решать одну техническую задачу.
-- Любой новый use case должен сопровождаться тестом.
-- Любая правка расписания должна учитывать таймзоны и идемпотентность jobs.
-- Любая правка placement tests должна учитывать несколько языков у одного пользователя.
-- Любые callback payload должны быть короткими, предсказуемыми и валидируемыми.
-- **ОБЯЗАТЕЛЬНО:** Агент обязан физически отмечать чекбоксы `[x]` в markdown-файлах задач в папке `TASKS/` (а також у власному `task.md`) по мірі виконання пунктів.
+- One change should solve one technical task.
+- Any new use case must be accompanied by a test.
+- Any schedule adjustment must account for time zones and job idempotency.
+- Any placement test adjustment must account for multiple languages per user.
+- Any callback payload must be short, predictable, and validatable.
+- **MANDATORY:** The agent is physically required to mark checkboxes `[x]` in the task markdown files in the `TASKS/` folder (as well as in their own `task.md`) as items are completed.
 
 ## Definition of Done
 
-Изменение считается завершенным, если:
+A change is considered complete if:
 
-- обновлен код и документация, если это нужно;
-- `bun run lint` проходит;
-- `bun run test` проходит;
-- `bun run test:e2e` проходит для затронутых entrypoints;
-- у нового модуля есть `README.md`;
-- hooks не требуют ручного обхода.
+- code and documentation are updated, if necessary;
+- `bun run lint` passes;
+- `bun run test` passes;
+- `bun run test:e2e` passes for the affected entrypoints;
+- the new module has a `README.md`;
+- hooks do not require manual bypass.
 
-## Запрещено
+## Prohibited
 
-- прямой доступ к Telegram API из domain logic;
-- скрытые side effects в конструкторах;
-- in-memory cron как единственный механизм напоминаний;
-- неявные изменения схемы данных без документации;
-- смешивание feature work и cleanup без явного объяснения;
-- default export в TypeScript-файлах;
-- закомментированный код без пояснения;
-- `eslint-disable` / `@ts-ignore` без комментария с объяснением и ссылкой на задачу.
+- direct access to the Telegram API from domain logic;
+- hidden side effects in constructors;
+- in-memory cron as the only reminder mechanism;
+- implicit data schema changes without documentation;
+- mixing feature work and cleanup without an explicit explanation;
+- default export in TypeScript files;
+- commented-out code without an explanation;
+- `eslint-disable` / `@ts-ignore` without a comment explaining the reason and a link to the task.
